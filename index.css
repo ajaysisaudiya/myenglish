@@ -33,8 +33,8 @@
  #topic a{color:green;}
 
 .header .logo{
-      width:auto;padding:1%;color:white;
-      background:red;margin:10px;      
+      width:6%;padding:2%;color:white; text-align:center;
+      background:red;margin:10px; 
       animation:logo 20s linear infinite;
 }
 @keyframes logo{
