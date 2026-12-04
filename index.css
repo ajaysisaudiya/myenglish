@@ -33,7 +33,7 @@
  #topic a{color:green;}
 
 .header .logo{
-      width:5%;padding:1%;color:white;
+      width:auto;padding:1%;color:white;
       background:red;margin:10px;      
       animation:logo 20s linear infinite;
 }
