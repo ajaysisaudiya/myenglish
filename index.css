@@ -1,6 +1,66 @@
- *{margin:0; padding:0;}
+ *{margin:0:padding:0;box-sizing: border-box;}
+/* मुख्य कंटेनर और पेज सेटिंग */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 12px;
+  color: #222;
+}
+
+/* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
+div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+*/
+
+/* अंदर के span टैग्स के लिए स्टाइल 
+div span {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2937;
+  word-break: break-word;
+}
+*/
+
+/* पहला span (मुख्य शब्द या नंबर) थोड़ा बोल्ड दिखे 
+div span:first-child {
+  font-weight: 600;
+  color: #111827;
+}
+*/
+
+/* यदि एक div में कई पर्यायवाची (synonyms) हैं, तो उन्हें टैग/बैज जैसा दिखाएं 
+div span:not(:only-child):not(:first-child) {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+*/
+
+/* बड़ी स्क्रीन (Tablet/Desktop) के लिए थोड़ा और स्पेस 
+@media (min-width: 600px) {
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+}
+*/
+ 
 .header{
-	width:944px; margin:auto;height:90px;border: 1px solid black;
+	width:1300px; margin:auto;height:90px;border: 1px solid black;
 	background:rgb(110, 27, 243);
 	overflow:hidden;display:flex;
 } 
@@ -9,7 +69,7 @@
 	margin:auto;display:flex;
 	/*justify-content: space-between; */
 	/*align-items: center;*/
-	justify-content: space-between;	
+	justify-content: space-between;	  
 } 
 .wrapper .leftsidebar,.content,.rightsidebar{}
 .wrapper .leftsidebar,.rightsidebar{width:15%;}
@@ -18,7 +78,7 @@
 .wrapper .content #floatdivs #gerund,#infinitive,#participles{
 	width:33.3%;color:#B7B7B7;background:black;
 }
-.wrapper .content #floatdivs#gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
+.wrapper .content #floatdivs #gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
 .wrapper .rightsidebar{background:#e5f5c8;}
 .wrapper .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;}
 .wrapper .seftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
@@ -66,6 +126,113 @@
     font-family: sans-serif;
     font-size:12px;
     margin: 2px;
-    padding:2px;
+  
   }
 .square a{color:white;margin:2px;}
+
+
+/* सभी एलिमेंट्स के लिए बॉक्स साइजिंग 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f3f4f6;
+  margin: 0;
+  padding: 16px;
+  color: #1f2937;
+
+   सभी स्क्रीन के लिए ऑटोमैटिक रिस्पॉन्सिव ग्रिड 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+प्रत्येक शब्द का कार्ड (div) 
+div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #2563eb;
+  
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ डेस्कटॉप पर माउस ले जाने (Hover) पर हल्का इफेक्ट 
+div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+ अंदर के span टैग्स का डिज़ाइन 
+div span {
+  font-size: clamp(15px, 2.5vw, 16px);    स्क्रीन के हिसाब से ऑटो-एडजस्ट फॉन्ट 
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+ मुख्य शब्द या विलोम जोड़ा 
+div span:first-child {
+  font-weight: 600;
+  color: #111827;
+}
+
+ अगर एक ही div में कई पर्यायवाची शब्द (synonyms) हैं, तो वे बैज जैसे दिखें 
+div span:not(:only-child):not(:first-child) {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+ बहुत छोटी मोबाइल स्क्रीन (320px तक) के लिए 
+@media (max-width: 340px) {
+  body {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+}
+*/
+
+@media (max-width: 576px) { 
+  .header,.wrapper,#floatdivs {
+    flex-direction: column; /* Side-by-side */
+  }  
+  .questions,.topdiv#importantWords,.cunjunctions,#infinitive,#participles{
+    width:100%;
+  } 
+  #gerund{width:100%;}
+}
+/* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
+@media (max-width: 768px) {  
+  .header,.wrapper,#floatdivs {
+
+    flex-direction: column; /* Side-by-side */
+  }
+    #floatdivs{width:50%;}
+    .questions,#importantWords,.cunjunctions,#gerund,#infinitive,#participles{
+    width:100%;
+  }
+ 
+}
+/*@media (max-width: 992px) {  
+  .header,.wrapper,.content,#floatdivs {
+
+    flex-direction: column; 
+  }  
+}*/
+
+/* 3. Sabse aakhir mein LAPTOP / DESKTOP (1024px aur badi screen) ka CSS */
+@media (max-width: 1300px) {
+   
+}
