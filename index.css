@@ -59,32 +59,32 @@ div span:not(:only-child):not(:first-child) {
 }
 */
  
-.header{
-	width:1300px; margin:auto;height:90px;border: 1px solid black;
-	background:rgb(110, 27, 243);
-	overflow:hidden;display:flex;
-} 
+.header{ 
+  width:1300px; margin:auto;height:90px;border: 1px solid black;
+  background:rgb(110, 27, 243); overflow:hidden;display:flex; 
+}  
 .wrapper{
-	width:1300px;margin:auto;
-	margin:auto;display:flex;
-	/*justify-content: space-between; */
-	/*align-items: center;*/
-	justify-content: space-between;	  
+  width:1300px; margin:auto; 
+  display:flex; /*justify-content: space-between;*/
+  /*align-items: baseline; */ 
+}  
+.wrapper .leftsidebar, .wrapper .rightsidebar{width:20%;} 
+.wrapper .content{
+    width:80%; background:#fcc289;
 } 
-.wrapper .leftsidebar,.content,.rightsidebar{}
-.wrapper .leftsidebar,.rightsidebar{width:15%;}
-.wrapper .content{background:#fcc289; width:80%;}
-.wrapper .content #floatdivs {width:auto;display:flex;gap: 1px; }
-.wrapper .content #floatdivs #gerund,#infinitive,#participles{
-	width:33.3%;color:#B7B7B7;background:black;
-}
+.wrapper .content #floatdivs {width:100%; display: flex; flex-direction: row; }
+.wrapper .content #floatdivs #gerund, #infinitive, #participles{   
+  width:33.4%;box-sizing: border-box; 
+  color:#B7B7B7;background:black; 
+} 
 .wrapper .content #floatdivs #gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
-.wrapper .rightsidebar{background:#e5f5c8;}
-.wrapper .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;}
-.wrapper .seftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
-.wrapper .seftsidebar #importantWords{color:brown;background:rgb(252, 252, 101);font-size:15px;}
+.wrapper .rightsidebar{background:#e5f5c8;} 
+.wrapper .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
+.wrapper .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
+.wrapper .leftsidebar #importantWords{
+  color:brown;background:rgb(252, 252,101);font-size:15px;
+}
 
- #footer{padding:1px;border:1px solid black;background:teal;}
  title{color:red;}
  h1{color:red;font-size:16px;}
  h2{color:brown;font-size:16px;}
@@ -121,11 +121,12 @@ div span:not(:only-child):not(:first-child) {
     border-radius: 16px;
     box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
     font-family: sans-serif;
-    font-size:12px;
-    margin: 2px;
+    font-size: 12px;
+    margin: 2px; 
   
   }
 .square a{color:white;margin:2px;}
@@ -205,24 +206,22 @@ div span:not(:only-child):not(:first-child) {
 */
 
 @media (max-width: 576px) { 
-  .header,.wrapper,#floatdivs {
-    flex-direction: column; /* Side-by-side */
+  .header,.wrapper,#floatdivs,.square {
+    flex-direction: column; /* Side-by-side */   
   }  
-  .questions,.topdiv#importantWords,.cunjunctions,#infinitive,#participles{
+  .questions,.topdiv,#importantWords,.cunjunctions, #gerund, #infinitive, #participles{
     width:100%;
   } 
-  #gerund{width:100%;}
+
 }
 /* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
 @media (max-width: 768px) {  
-  .header,.wrapper,#floatdivs {
-
+  .header,.wrapper,#floatdivs,.square {
     flex-direction: column; /* Side-by-side */
   }
-    #floatdivs{width:50%;}
-    .questions,#importantWords,.cunjunctions,#gerund,#infinitive,#participles{
+  .questions,.topdiv,#importantWords,.cunjunctions, #gerund, #infinitive, #participles{
     width:100%;
-  }
+  } 
  
 }
 /*@media (max-width: 992px) {  
