@@ -68,13 +68,13 @@ div span:not(:only-child):not(:first-child) {
   display:flex; /*justify-content: space-between;*/
   /*align-items: baseline; */ 
 }  
-.container .leftsidebar, .container .rightsidebar{width:100%;}  
+.container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
 .container .content{
-   
+    flex:3; display:flex;
     background:#fcc289;
 } 
-.container .content {display: flex;}
-.container .content  #gerund, #infinitive, #participles{   
+.container .content  #gerund, #infinitive, #participles{  
+  width:100%; 
   box-sizing: border-box; 
   /*color:#B7B7B7;*/
 } 
@@ -211,11 +211,11 @@ div span:not(:only-child):not(:first-child) {
     width:100%;
     flex-direction: column; /* Side-by-side */     
   }  
-  .questions, .leftsidebar .topdiv #topic ,#importantWords, .cunjunctions{
+  .leftsidebar .topdiv .questions, #topic ,#importantWords, .cunjunctions{
       width:100%;  
   }     
-  .header .logo{width:30%; font-size:10px;}
-  .header .scrollText .stext{font-size:12px;}
+  .header .logo{width:auto; font-size:10px; margin: 15px 5px;}
+  .header .scrollText .stext{font-size:12px; font-weight: bold;}
   
 }
 /* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
@@ -225,10 +225,10 @@ div span:not(:only-child):not(:first-child) {
     flex-direction: column; /* Side-by-side */ 
     
   }  
-  .questions, .leftsidebar .topdiv #topic ,#importantWords, .cunjunctions{
+  .leftsidebar .topdiv .questions, #topic ,#importantWords, .cunjunctions{
       width:100%;  
-  }        
-  .header .logo{width:30%; font-size:10px;}
+  }      
+  .header .logo{width:30%; font-size:10px; margin: 15px 5px;font-weight: bold;}
   .header .scrollText .stext{font-size:12px;}     
 }
 /*
@@ -244,3 +244,8 @@ div span:not(:only-child):not(:first-child) {
 */
 
 /* 3. Sabse aakhir mein LAPTOP / DESKTOP (1024px aur badi screen) ka CSS */
+@media (max-width: 1359px) {  
+  .container{}
+  
+
+}
