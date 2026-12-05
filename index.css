@@ -8,6 +8,58 @@ body {
   color: #222;
 }
 
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 600px;
+  font-family: sans-serif;
+}
+
+/* Hide the actual radio circles */
+.tabs input[type="radio"] {
+  display: none;
+}
+
+/* Style the tab buttons */
+.tabs label {
+  padding: 12px 20px;
+  background: #e0e0e0;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 6px 6px 0 0;
+  margin-right: 4px;
+  transition: background 0.2s;
+}
+
+.tabs label:hover {
+  background: #d0d0d0;
+}
+
+/* Highlight the active tab button */
+.tabs input[type="radio"]:checked + label {
+  background: #2c3e50;
+  color: #ffffff;
+}
+
+/* Hide all tab panels by default */
+.tab-content {
+  display: none;
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #2c3e50;
+  border-radius: 0 6px 6px 6px;
+  background: #ffffff;
+  order: 1; /* Forces content below all tab labels */
+}
+
+/* Show only the panel matching the checked radio button */
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3 {
+  display: block;
+}
+
 /* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
 div {
   background-color: #ffffff;
