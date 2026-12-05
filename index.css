@@ -219,7 +219,7 @@ div span:not(:only-child):not(:first-child) {
   }     
   .header .logo{width:auto; font-size:10px; margin: 15px 5px;}
   .header .scrollText .stext{font-size:12px; font-weight: bold;}
-  
+  .container,.leftsidebar, .content, .rightsidebar{flex:1,300px,1;}
 }
 /* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
 @media (max-width: 768px) {  
