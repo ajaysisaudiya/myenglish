@@ -71,14 +71,16 @@ div span:not(:only-child):not(:first-child) {
 .container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
 .container .content{
     flex:3; display:flex;
-    background:#fcc289;
+    background:#f8f9fa;
 } 
 .container .content  #gerund, #infinitive, #participles{  
   width:100%; 
   box-sizing: border-box; 
   /*color:#B7B7B7;*/
 } 
-.container .content #gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
+.container .content #gerund ul,#infinitive ul,#participles ul, section ul,article p {
+   margin-left:0; padding:5px;list-style-type:none;
+ }
 .container .rightsidebar {background:#e5f5c8;} 
 .container .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
 .container .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
@@ -245,7 +247,11 @@ div span:not(:only-child):not(:first-child) {
 
 /* 3. Sabse aakhir mein LAPTOP / DESKTOP (1024px aur badi screen) ka CSS */
 @media (max-width: 1359px) {  
-  .container{}
+  .container .content {
+      background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+  color: #f4f4f5; /* Off-white text instead of black */
+  }
+
   
 
 }
