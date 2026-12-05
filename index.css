@@ -63,26 +63,26 @@ div span:not(:only-child):not(:first-child) {
   width:1300px; margin:auto;height:90px;border: 1px solid black;
   background:rgb(110, 27, 243); overflow:hidden;display:flex; 
 }  
-.wrapper{
+.container{
   width:1300px; margin:auto; 
-  display:flex; /*justify-content: space-between;*/ gap:20px; padding:10px;
+  display:flex; /*justify-content: space-between;*/
   /*align-items: baseline; */ 
 }  
-.wrapper .leftsidebar, .wrapper .rightsidebar{width:20%;}  
-.wrapper .content{
-  
+.container .leftsidebar, .container .rightsidebar{width:100%;}  
+.container .content{
+   
     background:#fcc289;
 } 
-.wrapper .content  {display: flex;}
-.wrapper .content  #gerund, #infinitive, #participles{   
+.container .content {display: flex;}
+.container .content  #gerund, #infinitive, #participles{   
   box-sizing: border-box; 
   /*color:#B7B7B7;*/
 } 
-.wrapper .content #gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
-.wrapper .rightsidebar {background:#e5f5c8;} 
-.wrapper .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
-.wrapper .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
-.wrapper .leftsidebar #importantWords{
+.container .content #gerund ul,#infinitive ul,#participles ul {list-style-type:none;}
+.container .rightsidebar {background:#e5f5c8;} 
+.container .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
+.container .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
+.container .leftsidebar #importantWords{
   color:brown;background:rgb(252, 252,101);font-size:15px;
 }
 
@@ -207,7 +207,7 @@ div span:not(:only-child):not(:first-child) {
 */
 
 @media (max-width: 576px) { 
-  .header,.wrapper,.content {
+  .header,.container,.content {
     width:100%;
     flex-direction: column; /* Side-by-side */ 
     
@@ -222,7 +222,7 @@ div span:not(:only-child):not(:first-child) {
 }
 /* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
 @media (max-width: 768px) {  
-  .header,.wrapper,.content {
+  .header,.container,.content {
     width:100%;
     flex-direction: column; /* Side-by-side */ 
     
@@ -237,7 +237,7 @@ div span:not(:only-child):not(:first-child) {
 }
 /*
 @media (min-width: 992px) {  
-  .header,.wrapper,.content {
+  .header,.container,.content {
     flex-direction: row; 
     width:100%;
   }  
