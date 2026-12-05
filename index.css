@@ -209,13 +209,11 @@ div span:not(:only-child):not(:first-child) {
 @media (max-width: 576px) { 
   .header,.container,.content {
     width:100%;
-    flex-direction: column; /* Side-by-side */ 
-    
+    flex-direction: column; /* Side-by-side */     
   }  
-  .questions, .topdiv ,#importantWords, .cunjunctions{
+  .questions, .leftsidebar .topdiv #topic ,#importantWords, .cunjunctions{
       width:100%;  
   }     
-  #topic{width:100px;}
   .header .logo{width:30%; font-size:10px;}
   .header .scrollText .stext{font-size:12px;}
   
@@ -227,13 +225,11 @@ div span:not(:only-child):not(:first-child) {
     flex-direction: column; /* Side-by-side */ 
     
   }  
-  .questions, .topdiv ,#importantWords, .cunjunctions{
+  .questions, .leftsidebar .topdiv #topic ,#importantWords, .cunjunctions{
       width:100%;  
-  }     
-  #topic{width:100px;}
+  }        
   .header .logo{width:30%; font-size:10px;}
-  .header .scrollText .stext{font-size:12px;}
-     
+  .header .scrollText .stext{font-size:12px;}     
 }
 /*
 @media (min-width: 992px) {  
