@@ -104,21 +104,31 @@ div span:not(:only-child):not(:first-child) {
  0%{trasform: rotate(0deg);}
  100%{transform: rotate(360deg);}
 }
+.header .scrollText {
+  width: 100%;          /* Needs space for the marquee to travel across */
+  overflow: hidden;     /* Clips the text outside the box so no page scrollbar appears */
+  position: relative;   /* Keeps the text contained inside .scrollText */
+  white-space: nowrap;  /* Prevents the text from wrapping onto two lines */
+}
+.header .scrollText .stext {
+  display: inline-block;
+  font-size: 20px;
+  color: yellow;
+  padding-left: 100%;   /* Starts the text cleanly off the right edge */
+  animation: scroll-left 20s linear infinite;
+}
 
-.header .scrollText{
-  width:5%;
-}
-.header .scrollText .stext{  
-  font-size:20px;color: yellow;position:absolute;right:-100px;
-  animation:scroll-left 20s linear infinite;
-}
-@keyframes scroll-left{
- 0%{trasform: translateX(0);}
- 100%{transform: translateX(-300%);}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0); /* Fixed typo ("trasform" -> "transform") */
+  }
+  100% {
+    transform: translateX(-100%); /* Moves smoothly until the entire text exits left */
+  }
 }
   .square {
     width: auto;
-    height: 10%;
+    height: 3%;
     background-color: #4f46e5;   
     border-radius: 16px;
     box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
@@ -131,7 +141,7 @@ div span:not(:only-child):not(:first-child) {
     margin: 5px; padding:8px;
     text-align:center;
   }
-.square a{color:white;  text-decoration: none;}
+.square a{color:white; text-decoration: none; }
 
 
 /* सभी एलिमेंट्स के लिए बॉक्स साइजिंग 
@@ -217,20 +227,21 @@ div span:not(:only-child):not(:first-child) {
   }     
   .header .logo{width:auto; font-size:10px; margin: 15px 5px;}
   .header .scrollText .stext{font-size:12px; font-weight: bold;}
+  .square{height: 10%; width:97%;}
   
 }
 /* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
 @media (max-width: 768px) {  
   .header,.container,.content {
     width:100%;
-    flex-direction: column; /* Side-by-side */ 
-    
+    flex-direction: column; /* Side-by-side */     
   }  
   .leftsidebar .topdiv .questions, #topic ,#importantWords, .cunjunctions{
       width:100%;  
   }      
   .header .logo{width:30%; font-size:10px; margin: 15px 5px;font-weight: bold;}
-  .header .scrollText .stext{font-size:12px;}     
+  .header .scrollText .stext{font-size:12px;}    
+  .square{height: 10%;} 
 }
 /*
 @media (min-width: 992px) {  
@@ -247,10 +258,8 @@ div span:not(:only-child):not(:first-child) {
 /* 3. Sabse aakhir mein LAPTOP / DESKTOP (1024px aur badi screen) ka CSS */
 @media (max-width: 1359px) {  
   .container .content {
-      background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
-  color: #f4f4f5; /* Off-white text instead of black */
-  }
-
+    background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+    color: #f4f4f5; /* Off-white text instead of black */
+  }  
   
-
 }
