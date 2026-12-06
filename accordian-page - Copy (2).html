@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordian</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<div class="header">
+    <div class="logo">Accordian</div>
+        <div class="scrollText">
+        <div class="stext">Accordian...</div>
+    </div>         
+</div>  <!-- End of header -->    
+<div class="container">
+  <div class="leftsidebar">
+    <div class="topdiv">    
+      <h2>Accordian</h2>
+      <div id="topic">
+            <a href="index.html">Home</a>,            
+            <a href="gerund.html">Gerund</a>, <a href="participles.html">Participle</a>, <a href="infinitive.html">Infinitive</a>,
+            <a href="active-voice.html">Active voice</a>, <a href="passive-voice.html">Passive voice</a>, <a href="parts-of-speech.html">Parts of speech</a>,
+            <a href="conditional-sentences.html">Conditional sentences</a>, <a href="modals.html">Modals</a>, <a href="tag-sentences.html">Tag sentences</a>,
+            <a href="use-of-being.html">Use of being</a>, <a href="use-of-been.html">Use of been</a>, <a href="use-of-be.html">Use of be</a>,<a href="vocabulary.html">Vocabulary</a>, <a href="causative-verbs.html">Causative verbs</a>,
+            <a href="direct-and-indirect.html">Direct and indirect</a>, <a href="types-of-sentences.html">Types of sentences</a>, <a href="#"></a>, 
+            <a href="short-stories.html">Short stories</a>, <a href="quotes.html">Quotes</a>, <a href="questions.html">Questions</a>,
+             <a href="lyrics.html">Lyrics</a>, <a href="verbs.html">Verbs</a>,<a href="#"></a>, <a href="#"></a>,
+      </div>   
+
+    <div class="conjunctions">Also, too, as well, Still, until, unless, rather, by, yet, lest, since, so, hence, instead of, besides, despite, inspite   of, meanwhile, moreover, further, furthermore
+    </div>
+
+    <div id="importantWords"> 
+        Refer to, Regard, Endure, Awkword, Awsome, trivial, tiny, a bit, a   little bit, at all, at lease, overcome, outcome,  
+    </div>
+
+  </div><!-- Top Div -->
+  </div><!--End of left side bar-->
+ <div class="content">
+      <!-- Accordian start -->
+      <div class="v-tabs">
+        <div class="v-tab-buttons">
+          <button class="v-btn active" onclick="openTab(event, 'topic1')">Parts of Speech</button>
+          <button class="v-btn" onclick="openTab(event, 'topic2')">Active & Passive Voice</button>
+          <button class="v-btn" onclick="openTab(event, 'topic3')">Gerund & Infinitive</button>
+        </div>
+
+        <div class="v-tab-panels">
+          <div id="topic1" class="v-panel active">
+            <h2>Parts of Speech (Detailed Notes)</h2>
+            <p>Yahan aap apna poora detail content, definitions, tables, aur examples likh sakte hain...</p>
+          </div>
+
+          <div id="topic2" class="v-panel">
+            <h2>Active & Passive Voice</h2>
+            <p>Yahan Active aur Passive voice ke saare rules aur examples likhein...</p>
+          </div>
+
+          <div id="topic3" class="v-panel">
+            <h2>Gerund & Infinitive</h2>
+            <p>Yahan Gerund aur Infinitive ka poora explanation likhein...</p>
+          </div>
+        </div>
+      </div>
+      <!-- Accordian end -->
+
+  </div> <!--End of Content-->
+
+  <div class="rightsidebar">
+    <div id="questions"> 
+      <strong>Daily Questions Practice:</strong>
+      <a href="#">What do you do?</a> 
+      <a href="#">Which class do you study?</a>
+      <a href="#">Where do you live?</a><a href="#">Who is this?</a>
+      <a href="#">When will you come?</a><a href="#">Why did you do this?</a><a href="#">Who is coming?</a>
+      <a href="#">With whom are you?</a><a href="#">What do you want?</a><a href="#">Whom do you know?</a>
+      <a href="#">How much is this?</a><a href="#">How did you come?</a><a href="#">How long will you take?</a>
+      <a href="#">Which class are you in?</a><a href="#">Which color do you like</a><a href="#">How much does this cost?</a>
+      <a href="#">Who knocked the door?</a>
+    </div>
+  </div><!--End of right side bar-->
+</div>
+  
+  
+</body>
+  
+</html>
+
+<style>
+  .v-tabs {
+  display: flex;
+  max-width: 100%;
+  border: 1px solid #ccc;
+  font-family: sans-serif;
+  min-height: 300px;
+}
+
+.v-tab-buttons {
+  width: 30%;
+  background: #f4f4f4;
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+.v-btn {
+  padding: 15px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.v-btn:hover { background: #e2e2e2; }
+.v-btn.active {
+  background: #2c3e50;
+  color: white;
+  font-weight: bold;
+}
+
+.v-tab-panels {
+  width: 70%;
+  padding: 20px;
+  max-height: 450px;   /* Zyada text hone par andar hi scroll hoga */
+  overflow-y: auto;
+}
+
+.v-panel { display: none; }
+.v-panel.active { display: block; }
+
+/* Mobile screen ke liye responsive */
+@media (max-width: 600px) {
+  .v-tabs { flex-direction: column; }
+  .v-tab-buttons, .v-tab-panels { width: 100%; }
+}
+
+</style>
+
+<script type="text/javascript">  
+function openTab(evt, topicId) {
+  document.querySelectorAll('.v-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
+  
+  document.getElementById(topicId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+</script>
