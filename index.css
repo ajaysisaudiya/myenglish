@@ -1,3 +1,4 @@
+<<<<<<< HEAD
  *{margin:0:padding:0;box-sizing: border-box;}
 /* मुख्य कंटेनर और पेज सेटिंग */
 body {
@@ -314,4 +315,322 @@ div span:not(:only-child):not(:first-child) {
     color: #f4f4f5; /* Off-white text instead of black */
   }  
   
+=======
+ *{margin:0:padding:0;box-sizing: border-box;}
+/* मुख्य कंटेनर और पेज सेटिंग */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 12px;
+  color: #222;
+}
+
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 600px;
+  font-family: sans-serif;
+}
+
+/* Hide the actual radio circles */
+.tabs input[type="radio"] {
+  display: none;
+}
+
+/* Style the tab buttons */
+.tabs label {
+  padding: 12px 20px;
+  background: #e0e0e0;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 6px 6px 0 0;
+  margin-right: 4px;
+  transition: background 0.2s;
+}
+
+.tabs label:hover {
+  background: #d0d0d0;
+}
+
+/* Highlight the active tab button */
+.tabs input[type="radio"]:checked + label {
+  background: #2c3e50;
+  color: #ffffff;
+}
+
+/* Hide all tab panels by default */
+.tab-content {
+  display: none;
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #2c3e50;
+  border-radius: 0 6px 6px 6px;
+  background: #ffffff;
+  order: 1; /* Forces content below all tab labels */
+}
+
+/* Show only the panel matching the checked radio button */
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3 {
+  display: block;
+}
+
+/* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
+div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+*/
+
+/* अंदर के span टैग्स के लिए स्टाइल 
+div span {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2937;
+  word-break: break-word;
+}
+*/
+
+/* पहला span (मुख्य शब्द या नंबर) थोड़ा बोल्ड दिखे 
+div span:first-child {
+  font-weight: 600;
+  color: #111827;
+}
+*/
+
+/* यदि एक div में कई पर्यायवाची (synonyms) हैं, तो उन्हें टैग/बैज जैसा दिखाएं 
+div span:not(:only-child):not(:first-child) {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+*/
+
+/* बड़ी स्क्रीन (Tablet/Desktop) के लिए थोड़ा और स्पेस 
+@media (min-width: 600px) {
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+}
+*/
+ 
+.header{ 
+  width:1300px; margin:auto;height:90px;border: 1px solid black;
+  background:rgb(110, 27, 243); overflow:hidden;display:flex; 
+}  
+.container{
+  width:1300px; margin:auto; 
+  display:flex; /*justify-content: space-between;*/
+  /*align-items: baseline; */
+}  
+.container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
+.container .content{
+    flex:3; display:flex;
+    background:#f8f9fa;
+} 
+.container .content  #gerund, #infinitive, #participles{  
+  width:100%; 
+  box-sizing: border-box; 
+  /*color:#B7B7B7;*/
+} 
+.container .content #gerund ul,#infinitive ul,#participles ul, section ul,article p {
+   margin-left:0; padding:5px;list-style-type:none;
+ }
+.container .rightsidebar {background:#e5f5c8;} 
+.container .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
+.container .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
+.container .leftsidebar #importantWords{
+  color:brown;background:rgb(252, 252,101);font-size:15px;
+}
+
+ title{color:red;}
+ h1{color:red;font-size:16px;}
+ h2{color:brown;font-size:16px;}
+ h3{margin:0;padding:0;color:red;font-size:16px;}
+ p{width:auto; height:auto;color:green;font-size:16px;}
+ #topic a{color:green;}
+
+.header .logo{
+      width:6%;padding:2%;color:white; text-align:center;
+      background:red;margin:10px; 
+      animation:logo 20s linear infinite;
+}
+@keyframes logo{
+ 0%{trasform: rotate(0deg);}
+ 100%{transform: rotate(360deg);}
+}
+.header .scrollText {
+  width: 100%;          /* Needs space for the marquee to travel across */
+  overflow: hidden;     /* Clips the text outside the box so no page scrollbar appears */
+  position: relative;   /* Keeps the text contained inside .scrollText */
+  white-space: nowrap;  /* Prevents the text from wrapping onto two lines */
+}
+.header .scrollText .stext {
+  display: inline-block;
+  font-size: 20px;
+  color: yellow;
+  padding-left: 100%;   /* Starts the text cleanly off the right edge */
+  animation: scroll-left 20s linear infinite;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0); /* Fixed typo ("trasform" -> "transform") */
+  }
+  100% {
+    transform: translateX(-100%); /* Moves smoothly until the entire text exits left */
+  }
+}
+  .square {
+    width: auto;
+    height: 3%;
+    background-color: #4f46e5;   
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    /*display: flex;*/
+    /*flex-direction: row;*/
+    /*justify-content: center;*/
+    /*align-items: center;*/
+    font-family: sans-serif;
+    font-size: 14px;
+    margin: 5px; padding:8px;
+    text-align:center;
+  }
+.square a{color:white; text-decoration: none; }
+
+
+/* सभी एलिमेंट्स के लिए बॉक्स साइजिंग 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f3f4f6;
+  margin: 0;
+  padding: 16px;
+  color: #1f2937;
+
+   सभी स्क्रीन के लिए ऑटोमैटिक रिस्पॉन्सिव ग्रिड 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+प्रत्येक शब्द का कार्ड (div) 
+div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #2563eb;
+  
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ डेस्कटॉप पर माउस ले जाने (Hover) पर हल्का इफेक्ट 
+div:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+ अंदर के span टैग्स का डिज़ाइन 
+div span {
+  font-size: clamp(15px, 2.5vw, 16px);    स्क्रीन के हिसाब से ऑटो-एडजस्ट फॉन्ट 
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+ मुख्य शब्द या विलोम जोड़ा 
+div span:first-child {
+  font-weight: 600;
+  color: #111827;
+}
+
+ अगर एक ही div में कई पर्यायवाची शब्द (synonyms) हैं, तो वे बैज जैसे दिखें 
+div span:not(:only-child):not(:first-child) {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+ बहुत छोटी मोबाइल स्क्रीन (320px तक) के लिए 
+@media (max-width: 340px) {
+  body {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+}
+*/
+
+@media (max-width: 576px) { 
+  .header,.container,.content {
+    width:100%;
+    flex-direction: column; /* Side-by-side */     
+  }  
+  .leftsidebar .topdiv .questions, #topic ,#importantWords, .cunjunctions{
+      width:100%;  
+  }     
+  .header .logo{width:auto; font-size:10px; margin: 15px 5px;}
+  .header .scrollText .stext{font-size:12px; font-weight: bold;}
+  .square{height: 10%; width:97%;}
+  
+}
+/* Tablet aur Laptop ke liye (md screen: 768px aur upar) */
+@media (max-width: 768px) {  
+  .header,.container,.content {
+    width:100%;
+    flex-direction: column; /* Side-by-side */     
+  }  
+  .leftsidebar .topdiv .questions, #topic ,#importantWords, .cunjunctions{
+      width:100%;  
+  }      
+  .header .logo{width:30%; font-size:10px; margin: 15px 5px;font-weight: bold;}
+  .header .scrollText .stext{font-size:12px;}    
+  .square{height: 10%;} 
+}
+/*
+@media (min-width: 992px) {  
+  .header,.container,.content {
+    flex-direction: row; 
+    width:100%;
+  }  
+  .questions,.topdiv,#importantWords,.cunjunctions {
+    width:100px;  
+  }     
+}
+*/
+
+/* 3. Sabse aakhir mein LAPTOP / DESKTOP (1024px aur badi screen) ka CSS */
+@media (max-width: 1359px) {  
+  .container .content {
+    background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+    color: #f4f4f5; /* Off-white text instead of black */
+  }  
+  
+>>>>>>> da0926eaa9b9309d3bf644412957df8c18173775
 }
