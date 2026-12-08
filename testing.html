@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Testing Perpose</title>
+  </head>
+  <body>
+    <div class="main">
+          <div class="box">1. This is my first flex box for testing. What do you think.</div>
+          <div class="box">2</div>
+          <div class="box">3</div>
+          <div class="box">4</div>
+          <div class="box"> 
+             <div class="insidebox">inside box</div>
+             <div class="insidebox">inside box</div>
+             <div class="insidebox">inside box</div>
+             <div class="insidebox">
+              <div class="doubleinsidebox">In</div>
+              <div class="doubleinsidebox">In</div>
+              <div class="doubleinsidebox">In</div>
+              <div class="doubleinsidebox">In</div>
+            </div>
+          </div>
+    </div>
+  </body>
+</html>
+
+<style>
+.main{
+   width:900px;
+   height:auto;
+   background: yellow;
+   display:flex; gap:5px;
+   flex-direction: row;
+}
+.box{
+  width:20%;  height:auto;
+  background: pink; 
+  display:flex;
+  gap:2px;
+  flex-direction:row;
+}
+.insidebox{
+  width:10%; background: black; margin:4px; 
+}
+.doubleinsidebox{width:20%; background:white; flex-direction:row;}
+</style>
