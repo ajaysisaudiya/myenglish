@@ -141,10 +141,10 @@ div span:not(:only-child):not(:first-child) {
 }
 
  title{color:red;}
- h1{color:red;font-size:16px;}
- h2{color:brown;font-size:16px;}
- h3{margin:0;padding:0;color:red;font-size:16px;}
- p{width:auto; height:auto;color:green;font-size:16px;}
+ h1{color:#0F172A;font-size:16px;}   <!-- #111827 -->
+ h2{color:#1E293B;font-size:16px;}   <!-- #2563EB -->
+ h3{margin:0;padding:0;color:#334155;font-size:16px;} <!-- #475569 -->
+ p{width:auto; height:auto;color:#4B5563;font-size:16px;} <!-- #4B5563, pehle green tha-->
  #topic a{color:green;}
  #questions,.conjunctions,#importantWords,#topic{font-size:13px;}  
 .header .logo{
