@@ -145,7 +145,11 @@ div span:not(:only-child):not(:first-child) {
  h2{color:#1E293B;font-size:16px;}   <!-- #2563EB -->
  h3{margin:0;padding:0;color:#334155;font-size:16px;} <!-- #475569 -->
  p{width:auto; height:auto;color:#4B5563;font-size:16px;} <!-- #4B5563, pehle green tha-->
- #topic a{color:green;}
+ #topic a{}
+a {#2563EB}
+a:hover {#1D4ED8}
+a:visited {#2563EB} <!-- ya #4F46E5 -->
+
  #questions,.conjunctions,#importantWords,#topic{font-size:13px;}  
 .header .logo{
       width:6%;padding:2%;color:white; text-align:center;
