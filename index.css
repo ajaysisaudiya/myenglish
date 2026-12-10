@@ -63,6 +63,7 @@ body {
 .container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
 .container .content{
     flex:3; display:flex;
+    background-color: #f4f6f9;color: #222;
     /*background:#f8f9fa*/
 } 
 .container .content  #gerund, #infinitive, #participles{  
