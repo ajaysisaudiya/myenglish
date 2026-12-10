@@ -63,12 +63,12 @@ body {
 .container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
 .container .content{
     flex:3; display:flex;
-    background-color: #f4f6f9;color: #222;
+    
     /*background:#f8f9fa*/
 } 
 .container .content  #gerund, #infinitive, #participles{  
   width:100%; 
-  box-sizing: border-box; 
+  box-sizing: border-box; background-color: #f4f6f9;color: #222;
   /*color:#B7B7B7;*/
 } 
 .container .content #gerund ul,#infinitive ul,#participles ul, section ul,article p {
