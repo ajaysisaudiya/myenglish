@@ -7,20 +7,16 @@ body {
   padding: 12px;
   color: #222;
 }
-
-
 .tabs {
   display: flex;
   flex-wrap: wrap;
   max-width: 600px;
   font-family: sans-serif;
 }
-
 /* Hide the actual radio circles */
 .tabs input[type="radio"] {
   display: none;
 }
-
 /* Style the tab buttons */
 .tabs label {
   padding: 12px 20px;
@@ -31,17 +27,14 @@ body {
   margin-right: 4px;
   transition: background 0.2s;
 }
-
 .tabs label:hover {
   background: #d0d0d0;
 }
-
 /* Highlight the active tab button */
 .tabs input[type="radio"]:checked + label {
   background: #2c3e50;
   color: #ffffff;
 }
-
 /* Hide all tab panels by default */
 .tab-content {
   display: none;
@@ -52,68 +45,15 @@ body {
   background: #ffffff;
   order: 1; /* Forces content below all tab labels */
 }
-
 /* Show only the panel matching the checked radio button */
-#tab1:checked ~ #content1,
-#tab2:checked ~ #content2,
-#tab3:checked ~ #content3 {
+  #tab1:checked ~ #content1,
+  #tab2:checked ~ #content2,
+  #tab3:checked ~ #content3 {
   display: block;
-}
-
-/* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
-div {
-  background-color: #ffffff;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #3b82f6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-*/
-
-/* अंदर के span टैग्स के लिए स्टाइल 
-div span {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #1f2937;
-  word-break: break-word;
-}
-*/
-
-/* पहला span (मुख्य शब्द या नंबर) थोड़ा बोल्ड दिखे 
-div span:first-child {
-  font-weight: 600;
-  color: #111827;
-}
-*/
-
-/* यदि एक div में कई पर्यायवाची (synonyms) हैं, तो उन्हें टैग/बैज जैसा दिखाएं 
-div span:not(:only-child):not(:first-child) {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 14px;
-}
-*/
-
-/* बड़ी स्क्रीन (Tablet/Desktop) के लिए थोड़ा और स्पेस 
-@media (min-width: 600px) {
-  body {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-}
-*/
- 
+} 
 .header{ 
   width:1300px; margin:auto;height:90px;border: 1px solid black;
-  background:rgb(110, 27, 243); overflow:hidden;display:flex; 
+  background:rgb(110, 27, 243); overflow:hidden; display:flex; 
 }  
 .container{
   width:1300px; margin:auto; 
@@ -132,21 +72,21 @@ div span:not(:only-child):not(:first-child) {
 } 
 .container .content #gerund ul,#infinitive ul,#participles ul, section ul,article p {
    margin-left:0; padding:5px;list-style-type:none;
- }
+}
 .container .rightsidebar {background:#e5f5c8;} 
 .container .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
 .container .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
 .container .leftsidebar #importantWords{
-  color:brown;background:rgb(252, 252,101);font-size:15px;
+  color:brown; background:rgb(252, 252,101); font-size:15px;
 }
 
  title{color:red;}
  h1{color:#0F172A;font-size:16px;}   <!-- #111827 or h1: #0F172A (Dark Navy/Black)-->
  h2{color:#1E293B;font-size:16px;}   <!-- #2563EB or h2 / a: #2563EB (Royal Blue)-->
  h3{margin:0;padding:0;color:#334155;font-size:16px;} <!-- #475569 -->
- p{width:auto; height:auto;color:#4B5563;font-size:16px;} <!-- #4B5563, pehle green tha-->
+ p{width:auto; height:auto; font-size:16px;} <!-- #4B5563, pehle green tha-->
  #topic a{}
- a {#2563EB}
+ a{#2563EB}
  a:hover {#1D4ED8}
  a:visited {#2563EB} <!-- ya #4F46E5 -->
 
