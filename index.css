@@ -1,4 +1,4 @@
-*{margin:0:padding:0;box-sizing: border-box;}
+ *{margin:0:padding:0;box-sizing: border-box;}
 /* मुख्य कंटेनर और पेज सेटिंग */
 body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -7,16 +7,19 @@ body {
   padding: 12px;
   color: #222;
 }
+
 .tabs {
   display: flex;
   flex-wrap: wrap;
   max-width: 600px;
   font-family: sans-serif;
 }
+
 /* Hide the actual radio circles */
 .tabs input[type="radio"] {
   display: none;
 }
+
 /* Style the tab buttons */
 .tabs label {
   padding: 12px 20px;
@@ -27,14 +30,17 @@ body {
   margin-right: 4px;
   transition: background 0.2s;
 }
+
 .tabs label:hover {
   background: #d0d0d0;
 }
+
 /* Highlight the active tab button */
 .tabs input[type="radio"]:checked + label {
   background: #2c3e50;
   color: #ffffff;
 }
+
 /* Hide all tab panels by default */
 .tab-content {
   display: none;
@@ -45,16 +51,85 @@ body {
   background: #ffffff;
   order: 1; /* Forces content below all tab labels */
 }
+
 /* Show only the panel matching the checked radio button */
-  #tab1:checked ~ #content1,
-  #tab2:checked ~ #content2,
-  #tab3:checked ~ #content3 {
+#tab1:checked ~ #content1,
+#tab2:checked ~ #content2,
+#tab3:checked ~ #content3 {
   display: block;
-} 
+}
+
+/* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
+div {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #3b82f6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+*/
+
+/* अंदर के span टैग्स के लिए स्टाइल 
+div span {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2937;
+  word-break: break-word;
+}
+*/
+
+/* पहला span (मुख्य शब्द या नंबर) थोड़ा बोल्ड दिखे 
+div span:first-child {
+  font-weight: 600;
+  color: #111827;
+}
+*/
+
+/* यदि एक div में कई पर्यायवाची (synonyms) हैं, तो उन्हें टैग/बैज जैसा दिखाएं 
+div span:not(:only-child):not(:first-child) {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+*/
+
+/* बड़ी स्क्रीन (Tablet/Desktop) के लिए थोड़ा और स्पेस 
+@media (min-width: 600px) {
+  body {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+}
+*/
+ 
+.header {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+  height: 90px;
+  border: 1px solid black;
+  background: rgb(110, 27, 243); /* #2563eb, #059669  background colors*/
+  overflow: hidden;
+  display: flex;
+  align-items: center;        /* Logo aur text ko 90px height ke beech mein rakhta hai */
+  gap: 15px;                  /* Logo aur scrollText ke beech proper space */
+  padding: 0 15px;            /* Left aur right se andar ka margin */
+  box-sizing: border-box;
+}
+ /*
 .header{ 
   width:1300px; margin:auto;height:90px;border: 1px solid black;
-  background:rgb(110, 27, 243); overflow:hidden; display:flex; 
+  background:rgb(110, 27, 243); overflow:hidden;display:flex; 
 }  
+*/
 .container{
   width:1300px; margin:auto; 
   display:flex; /*justify-content: space-between;*/
@@ -62,13 +137,12 @@ body {
 }  
 .container .leftsidebar, .rightsidebar{width:100%; flex:1;}   
 .container .content{
-    flex:3; display:flex;
-    
-    /*background:#f8f9fa*/
+    flex:3; display:flex;    
+    /*background:#f8f9fa;*/
 } 
 .container .content  #gerund, #infinitive, #participles{  
   width:100%; 
-  box-sizing: border-box; background-color: #f4f6f9;color: #222;
+  box-sizing: border-box; background-color: #f4f6f9; color: #222;
   /*color:#B7B7B7;*/
 } 
 .container .content #gerund ul,#infinitive ul,#participles ul, section ul,article p {
@@ -78,52 +152,67 @@ body {
 .container .rightsidebar #questions a{color:rgb(32, 2, 2);font-size:13px;font-weight:bold;} 
 .container .leftsidebar .conjunctions{color:blue; background:rgb(218, 216, 216);}
 .container .leftsidebar #importantWords{
-  color:brown; background:rgb(252, 252,101); font-size:15px;
+  color:brown;background:rgb(252, 252,101);font-size:15px;
 }
 
  title{color:red;}
- h1{color:#0F172A;font-size:16px;}   <!-- #111827 or h1: #0F172A (Dark Navy/Black)-->
- h2{color:#1E293B;font-size:16px;}   <!-- #2563EB or h2 / a: #2563EB (Royal Blue)-->
+ h1{color:#0F172A;font-size:16px;}   <!-- #111827 -->
+ h2{color:#1E293B;font-size:16px;}   <!-- #2563EB -->
  h3{margin:0;padding:0;color:#334155;font-size:16px;} <!-- #475569 -->
- p{width:auto; height:auto; font-size:16px;} <!-- #4B5563, pehle green tha-->
+ p{width:auto; height:auto;color:#4B5563;font-size:16px;} <!-- #4B5563, pehle green tha-->
  #topic a{}
- a{#2563EB}
+ a {#2563EB}
  a:hover {#1D4ED8}
  a:visited {#2563EB} <!-- ya #4F46E5 -->
 
- #questions,.conjunctions,#importantWords,#topic{font-size:13px;}  
+ #questions,.conjunctions,#importantWords,#topic{font-size:13px;}
+
+.header .logo {
+  flex-shrink: 0;             /* Box ko pichakne se rokta hai */
+  padding: 10px 18px;         /* "Mathematics" word ke hisaab se exact fit */
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  background: red;
+  border-radius: 6px;
+  animation: logo 20s linear infinite;
+}
+/*
 .header .logo{
       width:6%;padding:2%;color:white; text-align:center;
       background:red;margin:10px; 
       animation:logo 20s linear infinite;
 }
-@keyframes logo{
- 0%{trasform: rotate(0deg);}
- 100%{transform: rotate(360deg);}
+*/
+
+@keyframes logo {
+  0% { transform: rotate(0deg); }     /* Spelling fixed */
+  100% { transform: rotate(360deg); }
 }
+
 .header .scrollText {
-  width: 100%;          /* Needs space for the marquee to travel across */
-  overflow: hidden;     /* Clips the text outside the box so no page scrollbar appears */
-  position: relative;   /* Keeps the text contained inside .scrollText */
-  white-space: nowrap;  /* Prevents the text from wrapping onto two lines */
+  flex: 1;                    /* Bachi hui poori jagah leta hai */
+  overflow: hidden;
+  white-space: nowrap;
 }
+
 .header .scrollText .stext {
   display: inline-block;
   font-size: 20px;
   color: yellow;
-  padding-left: 100%;   /* Starts the text cleanly off the right edge */
+  padding-left: 100%;
   animation: scroll-left 20s linear infinite;
 }
 
 @keyframes scroll-left {
   0% {
-    transform: translateX(0); /* Fixed typo ("trasform" -> "transform") */
+    transform: translateX(0);
   }
   100% {
-    transform: translateX(-100%); /* Moves smoothly until the entire text exits left */
+    transform: translateX(-100%);
   }
 }
-  .square {
+.square {
     width: auto;
     height: 3%;
     background-color: #4f46e5;   
@@ -137,7 +226,7 @@ body {
     font-size: 14px;
     margin: 5px; padding:8px;
     text-align:center;
-  }
+}
 .square a{color:white; text-decoration: none; }
 
 
@@ -258,4 +347,6 @@ div span:not(:only-child):not(:first-child) {
     background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
     color: #f4f4f5; /* Off-white text instead of black */
   }  
-  
+  .tabs{max-width:100%;}
+}
+ 
