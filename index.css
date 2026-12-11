@@ -154,12 +154,13 @@ div span:not(:only-child):not(:first-child) {
 .container .leftsidebar #importantWords{
   color:brown;background:rgb(252, 252,101);font-size:15px;
 }
-
- title{color:red;}
- h1{color:#0F172A;font-size:16px;}   <!-- #111827 -->
- h2{color:#1E293B;font-size:16px;}   <!-- #2563EB -->
- h3{margin:0;padding:0;color:#334155;font-size:16px;} <!-- #475569 -->
- p{width:auto; height:auto;color:#4B5563;font-size:16px;} <!-- #4B5563, pehle green tha-->
+.container .content .accordion{width:auto; height:auto;color:#4B5563;font-size:16px;}
+title{color:red;}
+h1{color:#0F172A;font-size:16px;}   <!-- #111827 -->
+h2{color:#1E293B;font-size:16px;}   <!-- #2563EB -->
+h3{margin:0;padding:0;color:#334155;font-size:16px;}     <!-- #475569 -->
+p{} <!-- #4B5563, pehle green tha-->
+ 
  #topic a{}
  a {#2563EB}
  a:hover {#1D4ED8}
