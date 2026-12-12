@@ -7,7 +7,7 @@ body {
   padding: 12px;
   color: #222;
 }
-
+/* Tabs CSS */
 .tabs {
   display: flex;
   flex-wrap: wrap;
@@ -58,57 +58,33 @@ body {
 #tab3:checked ~ #content3 {
   display: block;
 }
+/* Tabs CSS Ends */
 
-/* प्रत्येक शब्द/विलोम के लिए कार्ड डिज़ाइन 
-div {
-  background-color: #ffffff;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #3b82f6;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
+/* Accordian Starts */
+  .accordion {
+  max-width: 800px;
+  font-family: sans-serif;
 }
-*/
-
-/* अंदर के span टैग्स के लिए स्टाइल 
-div span {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #1f2937;
-  word-break: break-word;
-}
-*/
-
-/* पहला span (मुख्य शब्द या नंबर) थोड़ा बोल्ड दिखे 
-div span:first-child {
-  font-weight: 600;
-  color: #111827;
-}
-*/
-
-/* यदि एक div में कई पर्यायवाची (synonyms) हैं, तो उन्हें टैग/बैज जैसा दिखाएं 
-div span:not(:only-child):not(:first-child) {
-  background-color: #eff6ff;
-  color: #1d4ed8;
-  padding: 4px 10px;
+.accordion details {
+  border: 1px solid #ccc;
   border-radius: 6px;
-  font-size: 14px;
+  margin-bottom: 10px;
+  overflow: hidden;
 }
-*/
-
-/* बड़ी स्क्रीन (Tablet/Desktop) के लिए थोड़ा और स्पेस 
-@media (min-width: 600px) {
-  body {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 20px;
-  }
+.accordion summary {
+  padding: 15px;
+  background: #2c3e50;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
 }
-*/
+.accordion .acc-body {
+  padding: 15px 20px;
+  line-height: 1.6;
+  background: #fff;
+}
+/* Accordian CSS Ends */
  
 .header {
   width: 100%;
