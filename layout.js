@@ -37,7 +37,7 @@ const navbarHTML = `
       </li>  
       <!-- Dropdown 3: Learn English / Grammar -->
       <li class="dropdown">
-        <a href="javascript:void(0)" class="drop-btn">Tutorial ▾</a>
+        <a href="javascript:void(0)" class="drop-btn">Tutorials ▾</a>
         <ul class="dropdown-menu">
           <li><a href="english-links.html">Englis</a></li>
           <li><a href="../my-maths/index.html">Mathematics</a></li>
