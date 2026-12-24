@@ -39,7 +39,7 @@ const navbarHTML = `
       <li class="dropdown">
         <a href="javascript:void(0)" class="drop-btn">Tutorials ▾</a>
         <ul class="dropdown-menu">
-          <li><a href="english-links.html">Englis</a></li>
+          <li><a href="english-links.html">English</a></li>
           <li><a href="../my-maths/index.html">Mathematics</a></li>
           <li><a href="../myscience/index.html">Science</a></li>
           <li><a href="../mycomputer/index.html">Computer</a></li>
