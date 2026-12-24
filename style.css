@@ -1,0 +1,818 @@
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f8fafc;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    a, button {
+      transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* JS Scroll Reveal Base States (for sections below Header) */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* Reusable Icon Alignment */
+    .icon-text {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s ease;
+    }
+
+    /* Sticky Frosted Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      padding: 15px 5%;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+      transition: background-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(15, 23, 42, 0.99);
+      padding: 11px 5%;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.32);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* Rotating Logo Badge */
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+      animation: spinLogo 6s linear infinite;
+    }
+
+    .logo-badge .icon {
+      width: 19px;
+      height: 19px;
+      color: #ffffff;
+    }
+
+    .logo:hover .logo-badge {
+      animation-duration: 1.4s;
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.8);
+    }
+
+    .nav-tagline {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      border-left: 1px solid #334155;
+      padding-left: 12px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links > li > a:not(.btn-fee) {
+      position: relative;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.96rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+    }
+
+    .nav-links > li > a:not(.btn-fee)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #38bdf8;
+      transition: width 0.32s ease;
+    }
+
+    .nav-links > li > a:not(.btn-fee):hover {
+      color: #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    .nav-links > li > a:not(.btn-fee):hover::after {
+      width: 100%;
+    }
+
+    .nav-links > li > a:hover .icon {
+      transform: rotate(12deg) scale(1.1);
+    }
+
+    /* Gold-Amber Fee Button with Shine Sweep */
+    .btn-fee {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff !important;
+      padding: 14px 28px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.32);
+    }
+
+    .nav-fee-btn {
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      border-radius: 8px;
+    }
+
+    .btn-fee::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transition: left 0.55s ease;
+    }
+
+    .btn-fee:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(234, 88, 12, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .btn-fee:hover::before {
+      left: 140%;
+    }
+
+    .btn-fee:active,
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Hero Section with Rising Entrance Effect on Page Open */
+    .header {
+      background-color: #f0f7ff;
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px),
+        linear-gradient(135deg, #e0f2fe 0%, #eef2ff 55%, #f8fafc 100%);
+      background-size: 24px 24px, 100% 100%;
+      text-align: center;
+      padding: 75px 20px 60px;
+      border-bottom: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Rising Animation Classes */
+    .rise-item {
+      opacity: 0;
+      transform: translateY(48px);
+      animation: headerRiseUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .rise-1 { animation-delay: 0.1s; }
+    .rise-2 { animation-delay: 0.28s; }
+    .rise-3 { animation-delay: 0.46s; }
+    .rise-4 { animation-delay: 0.64s; }
+    .rise-5 { animation-delay: 0.82s; }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background-color: #ffffff;
+      border: 1px solid #bfdbfe;
+      padding: 7px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .header h1 {
+      font-size: 2.55rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #0f172a;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 span {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 660px;
+      margin: 0 auto 28px auto;
+      line-height: 1.65;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 14px 28px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn:hover .icon {
+      transform: translateX(6px);
+    }
+
+    /* Trust Strip inside Hero */
+    .trust-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 14px 28px;
+      margin-top: 36px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .trust-bar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .trust-item:hover {
+      transform: scale(1.05);
+    }
+
+    .trust-item strong {
+      color: #0f172a;
+      font-size: 0.98rem;
+    }
+
+    .trust-item span {
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 28px;
+      background-color: #cbd5e1;
+    }
+
+    /* Main Content & Sections */
+    .content {
+      flex: 1;
+      padding: 65px 5%;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2563eb;
+      margin-bottom: 8px;
+    }
+
+    .content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      max-width: 620px;
+      margin: 0 auto 38px auto;
+      color: #475569;
+      line-height: 1.6;
+      font-size: 1.02rem;
+    }
+
+    /* 3 Pillars Cards */
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 26px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 30px 26px;
+      flex: 1 1 290px;
+      text-align: left;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .card:nth-child(2) { border-top-color: #4f46e5; }
+    .card:nth-child(3) { border-top-color: #f59e0b; }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .card-icon .icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .card-icon.blue { background-color: #dbeafe; color: #1d4ed8; }
+    .card-icon.indigo { background-color: #e0e7ff; color: #4338ca; }
+    .card-icon.amber { background-color: #fef3c7; color: #d97706; }
+
+    .card h3 {
+      color: #0f172a;
+      margin-bottom: 10px;
+      font-size: 1.22rem;
+      transition: color 0.3s ease;
+    }
+
+    .card:hover h3 {
+      color: #1d4ed8;
+    }
+
+    .card p {
+      color: #475569;
+      line-height: 1.65;
+      font-size: 0.96rem;
+    }
+
+    /* Parent & Student Testimonials */
+    .reviews-section {
+      max-width: 1050px;
+      margin: 70px auto 0 auto;
+      padding-top: 50px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      flex: 1 1 290px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      border-color: #bfdbfe;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.1);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .review-card:hover .stars {
+      transform: scale(1.08);
+    }
+
+    .review-card p {
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .reviewer {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .reviewer span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 32px 15px;
+      font-size: 0.92rem;
+      border-top: 3px solid #2563eb;
+    }
+
+    .footer-contact {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 14px;
+    }
+
+    .footer-contact a {
+      color: #38bdf8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      position: relative;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding-bottom: 3px;
+    }
+
+    .footer-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: #7dd3fc;
+      transition: width 0.3s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-contact a:hover {
+      color: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .footer-links a:hover::after {
+      width: 100%;
+    }
+
+    .footer-contact a:hover .icon {
+      transform: rotate(12deg) scale(1.12);
+    }
+
+    .footer p {
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    /* Keyframes */
+    @keyframes spinLogo {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes headerRiseUp {
+      0% {
+        opacity: 0;
+        transform: translateY(55px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Accessibility: Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal], .rise-item {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Responsive: Medium & Small Screens */
+    @media (max-width: 920px) {
+      .navbar {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* Responsive: Extra Small Screens */
+    @media (max-width: 480px) {
+      .brand {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .nav-tagline {
+        border-left: none;
+        padding-left: 0;
+      }
+
+      .nav-links,
+      .footer-contact,
+      .footer-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .header {
+        padding: 50px 15px 40px;
+      }
+
+      .header h1 {
+        font-size: 1.6rem;
+      }
+
+      .header p {
+        font-size: 0.96rem;
+      }
+
+      .header-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .header-actions .btn,
+      .header-actions .btn-fee {
+        width: 100%;
+        max-width: 290px;
+      }
+
+      .trust-divider {
+        display: none;
+      }
+
+      .trust-bar {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+    }
+
+/* Dropdown Menu Styling (Har screen par neeche floating box khulega) */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  list-style: none;
+  position: absolute;
+  top: calc(100% + 10px); /* Button ke bilkul neeche 10px gap ke saath */
+  left: 0;
+  min-width: 220px;
+  background-color: #0f172a;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  padding: 8px 0;
+  box-shadow: 0 16px 35px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  z-index: 9999;
+}
+
+/* Invisible bridge taaki mouse button se neeche menu par le jaate waqt band na ho */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: transparent;
+}
+
+/* Desktop par hover aur Mobile/Click par (.open) neeche open hoga */
+@media (min-width: 921px) {
+  .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+}
+
+.dropdown.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 11px 18px;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.93rem;
+  text-align: left;
+  transition: background-color 0.22s ease, color 0.22s ease, padding-left 0.22s ease;
+}
+
+.dropdown-menu li a:hover {
+  background-color: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  padding-left: 24px;
+}
+
+/* Responsive: Medium & Small Screens */
+@media (max-width: 920px) {
+  .navbar {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  /* Chhoti screen par bhi dropdown button ke bilkul neeche center mein float karega */
+  .dropdown-menu {
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  .dropdown.open .dropdown-menu {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Responsive: Extra Small Screens */
+@media (max-width: 480px) {
+  .brand {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-tagline {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .nav-links,
+  .footer-contact,
+  .footer-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header {
+    padding: 50px 15px 40px;
+  }
+
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .header p {
+    font-size: 0.96rem;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-actions .btn,
+  .header-actions .btn-fee {
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .trust-divider {
+    display: none;
+  }
+
+  .trust-bar {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+}
+
