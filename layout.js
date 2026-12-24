@@ -39,11 +39,12 @@ const navbarHTML = `
       <li class="dropdown">
         <a href="javascript:void(0)" class="drop-btn">English Blog ▾</a>
         <ul class="dropdown-menu">
-          <li><a href="english-links.html">Englis Links</a></li>
-          <li><a href="maths-basics.html">Maths Basics</a></li>
-          <li><a href="science-basics.html">Science Basics</a></li>
-          <li><a href="child-development.html">Child Development</a></li>
-        </ul>
+          <li><a href="english-links.html">Englis</a></li>
+          <li><a href="../my-maths/index.html">Mathematics</a></li>
+          <li><a href="../myscience/index.html">Science</a></li>
+          <li><a href="../mycomputer/index.html">Computer</a></li>
+          <li><a href="../myhindi/index.html">Computer</a></li>
+        </ul> 
       </li>      
       <li>
         <a href="tel:+919808412203" class="icon-text">
