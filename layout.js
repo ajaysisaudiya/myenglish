@@ -37,13 +37,13 @@ const navbarHTML = `
       </li>  
       <!-- Dropdown 3: Learn English / Grammar -->
       <li class="dropdown">
-        <a href="javascript:void(0)" class="drop-btn">English Blog ▾</a>
+        <a href="javascript:void(0)" class="drop-btn">Tutorial ▾</a>
         <ul class="dropdown-menu">
           <li><a href="english-links.html">Englis</a></li>
           <li><a href="../my-maths/index.html">Mathematics</a></li>
           <li><a href="../myscience/index.html">Science</a></li>
           <li><a href="../mycomputer/index.html">Computer</a></li>
-          <li><a href="../myhindi/index.html">Computer</a></li>
+          <li><a href="../myhindi/index.html">Hindi</a></li>
         </ul> 
       </li>      
       <li>
